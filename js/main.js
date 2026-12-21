@@ -33,6 +33,29 @@ const RESULTS = [
 
 const PROJECTS = [
   {
+    id: "partyprotocol",
+    "category": "Infrastructure · VPN",
+    "title": "Party Protocol — VPN-сервис",
+    "summary": "Разработка VPN-сервиса и устойчивой инфраструктуры в условиях меняющихся сетевых ограничений.",
+    "preview": "VPN-сервис, резервные решения и автоматизация.",
+    "problem": "Стабильный доступ к интернету при изменяющихся сетевых ограничениях.",
+    "solution": "Разработка Party Protocol и создание резервных решений.",
+    "howItWorks": "Инфраструктура и технические решения развиваются. Подробности будут опубликованы в серии annFlow.",
+    "results": [
+      "Автор работает над сервисом более года."
+    ],
+    "stack": [
+      "VPN",
+      "Infrastructure",
+      "Automation"
+    ],
+    "github": null,
+    "role": "Разработка и эксплуатация проекта.",
+    "status": "В разработке",
+    "channelPost": null,
+    "images": []
+  },
+  {
     id: "g20",
     category: "01 · CRM + Event Production",
     title: "G20 — автоматизация техпродакшна мероприятий",
@@ -1523,6 +1546,28 @@ function videosMarkup(project) {
   `;
 }
 
+// LeadOS approved feed v1
+const leadUpdates = [
+  {
+    "case": "partyprotocol",
+    "original": "https://t.me/annsflow/191",
+    "snapshot": "88f92a78401ba753298d6f83046d8854d2e16f43c6e2ec1595e32623dd1d4b14",
+    "title": "Party Protocol",
+    "video": true
+  }
+];
+// End LeadOS feed
+
+function leadUpdateMarkup(project, pdf = false) {
+  return leadUpdates.filter(entry => entry.case === project.id).map(entry => {
+    const title = escapeHtml(entry.title);
+    const url = escapeHtml(entry.original);
+    const kind = entry.video ? "Видео annFlow" : "Заметка annFlow";
+    return pdf
+      ? `<section class="pdf-case-block"><h4>${kind}</h4><p>${title}</p><p>${url}</p></section>`
+      : `<a class="case-channel-link" href="${url}" target="_blank" rel="noopener"><span>${kind}</span><strong>${title}</strong><em>Открыть в Telegram ↗</em></a>`;
+  }).join("");
+}
 function channelPostMarkup(project) {
   if (!project.channelPost) return "";
   return `
@@ -1681,6 +1726,7 @@ function renderPdfExport() {
               <ul>${project.results.map((result) => `<li>${escapeHtml(result)}</li>`).join("")}</ul>
             </section>
 
+            ${leadUpdateMarkup(project, true)}
             ${project.channelPost ? `
               <section class="pdf-case-block">
                 <h4>Подробный разбор</h4>
@@ -1787,6 +1833,7 @@ function openDetail(id) {
       </div>
 
       ${channelPostMarkup(project)}
+      ${leadUpdateMarkup(project)}
 
       ${liveLinkMarkup(project)}
 
