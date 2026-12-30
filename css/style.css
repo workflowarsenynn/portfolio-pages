@@ -697,6 +697,59 @@ button {
   line-height: 1.75;
 }
 
+.hub-main-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 760px;
+  margin-top: 28px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.hub-main-site:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-hover);
+}
+
+.hub-main-site-label {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hub-main-site-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hub-main-site-domain {
+  color: var(--accent-navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.hub-main-site-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  vertical-align: 0.12em;
+}
+
+.hub-main-site-note {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -789,6 +842,14 @@ button {
 
   .hero h1 {
     font-size: 42px;
+  }
+
+  .hub-main-site {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 20px;
   }
 
   .hub-hero h1,
